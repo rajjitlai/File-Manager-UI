@@ -4,17 +4,13 @@ import {
     FiHome as Home,
     FiStar as Star,
     FiTrash2 as Trash2,
-    FiSettings as Settings,
-    FiLogOut as LogOut
+    FiSettings as Settings
 } from 'react-icons/fi';
-import { useAuth } from '../../contexts/AuthContext.jsx';
 import { useFiles } from '../../contexts/FileContext.jsx';
 import { useTheme } from '../../contexts/ThemeContext.jsx';
-import { getInitials, getRandomColor } from '../../utils/helpers';
 import { api } from '../../utils/api.js';
 
 const Sidebar = () => {
-    const { user, logout } = useAuth();
     const { navigateToPath, currentPath } = useFiles();
     const navigate = useNavigate();
     const { darkMode } = useTheme();
@@ -147,31 +143,6 @@ const Sidebar = () => {
                     )}
                 </div>
             </nav>
-
-            {/* User Profile Section */}
-            <div className={`p-4 border-t ${darkMode ? 'border-gray-700' : 'border-gray-200'}`}>
-                <div className="flex items-center space-x-3 mb-4">
-                    <div className={`w-10 h-10 rounded-full flex items-center justify-center text-white font-medium ${getRandomColor(user?.name || 'Admin')}`}>
-                        {getInitials(user?.name || 'Admin User')}
-                    </div>
-                    <div className="flex-1 min-w-0">
-                        <p className={`text-sm font-medium truncate ${darkMode ? 'text-gray-200' : 'text-gray-900'}`}>
-                            {user?.name || 'Admin User'}
-                        </p>
-                        <p className={`text-xs truncate ${darkMode ? 'text-gray-400' : 'text-gray-500'}`}>
-                            {user?.email || 'admin@acedb.com'}
-                        </p>
-                    </div>
-                </div>
-
-                <button
-                    onClick={logout}
-                    className={`w-full flex items-center space-x-3 px-4 py-2 transition duration-200 ${darkMode ? 'text-gray-300 hover:bg-red-900 hover:bg-opacity-30 hover:text-red-300' : 'text-gray-700 hover:bg-red-50 hover:text-red-700'} rounded-lg`}
-                >
-                    <LogOut className="w-4 h-4" />
-                    <span className="text-sm font-medium">Sign Out</span>
-                </button>
-            </div>
         </div>
     );
 };

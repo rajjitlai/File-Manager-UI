@@ -1,10 +1,9 @@
 import React from 'react';
-import { useAuth } from '../contexts/AuthContext.jsx';
+import { useNavigate } from 'react-router-dom';
 import { useFiles } from '../contexts/FileContext.jsx';
 import { useTheme } from '../contexts/ThemeContext.jsx';
 
 // Components
-import LoginForm from '../components/auth/LoginForm.jsx';
 import Sidebar from '../components/common/Sidebar.jsx';
 import Header from '../components/common/Header.jsx';
 import Breadcrumb from '../components/common/Breadcrumb.jsx';
@@ -18,7 +17,7 @@ import CreateFileModal from '../components/modals/CreateFileModal.jsx';
 import { VIEW_MODES } from '../utils/constants';
 
 const Dashboard = () => {
-    const { isAuthenticated } = useAuth();
+    const navigate = useNavigate();
     const { viewMode, getCurrentFiles, currentPath, navigateToPath, navigateToFolder } = useFiles();
     const { theme } = useTheme();
 
@@ -32,20 +31,13 @@ const Dashboard = () => {
     const [isCreateFolderModalOpen, setIsCreateFolderModalOpen] = React.useState(false);
     const [isCreateFileModalOpen, setIsCreateFileModalOpen] = React.useState(false);
 
-    // Show login form if not authenticated
-    if (!isAuthenticated) {
-        return <LoginForm />;
-    }
-
     const filteredFiles = getCurrentFiles();
 
     const handleFileClick = (file) => {
         if (file.is_folder) {
-            // Navigate to folder using the new routing
-            window.location.href = `/open?folder_name=${encodeURIComponent(file.title)}`;
+            navigate(`/folder/${encodeURIComponent(file.path || file.title)}`);
         } else {
-            // Navigate to file preview using the new routing
-            window.location.href = `/view?filename=${encodeURIComponent(file.title)}`;
+            navigate(`/file/${encodeURIComponent(file.path || file.title)}`);
         }
     };
 

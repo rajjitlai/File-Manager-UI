@@ -39,9 +39,9 @@ const FileItem = ({ file, viewMode = 'grid', onFileClick }) => {
     } else {
       // Fallback to default behavior
       if (file.is_folder) {
-        navigate(`/open?folder_name=${encodeURIComponent(file.title)}`);
+        navigate(`/folder/${encodeURIComponent(file.path || file.title)}`);
       } else {
-        navigate(`/view?filename=${encodeURIComponent(file.title)}`);
+        navigate(`/file/${encodeURIComponent(file.path || file.title)}`);
       }
     }
   };

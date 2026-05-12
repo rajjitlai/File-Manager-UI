@@ -15,8 +15,7 @@ import { useFiles } from '../../contexts/FileContext.jsx';
 import { useTheme } from '../../contexts/ThemeContext.jsx';
 import { FILE_TYPES } from '../../utils/constants';
 import { getFileIconColor, formatDate, getFileTypeFromName, formatFileSize } from '../../utils/fileUtils';
-import { fileUrl } from '../../utils/api';
-import { downloadFile } from '../../api';
+import { api, fileUrl } from '../../utils/api';
 import Modal from '../ui/Modal.jsx';
 import Button from '../ui/Button.jsx';
 
@@ -209,7 +208,7 @@ function exampleFunction() {
                         variant="ghost" 
                         size="sm" 
                         className="p-2"
-                        onClick={() => downloadFile(file.path, file.title)}
+                        onClick={() => api.downloadFile(file.path, file.title)}
                     >
                         <Download className={`w-5 h-5 ${theme === 'dark' ? 'text-gray-400' : 'text-gray-600'}`} />
                     </Button>
@@ -236,7 +235,7 @@ function exampleFunction() {
 
                 <Button 
                     variant="primary"
-                    onClick={() => downloadFile(file.path, file.title)}
+                    onClick={() => api.downloadFile(file.path, file.title)}
                 >
                     <Download className="w-4 h-4 mr-2" />
                     Download

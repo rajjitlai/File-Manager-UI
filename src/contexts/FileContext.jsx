@@ -21,7 +21,7 @@ const FileProvider = ({ children }) => {
       const path = currentFolderId !== null ? currentFolderId : '';
       console.log('API params:', { path });
       const response = await api.getItems(path);
-      setFiles(response.data);
+      setFiles(response);
     } catch (error) {
       console.error('Error fetching files:', error);
     } finally {
